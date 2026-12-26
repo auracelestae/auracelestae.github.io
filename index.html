@@ -126,7 +126,7 @@ const socials=[
  {name:'Discord',icon:'discord',url:'https://discord.com/users/118049477205557254'},
  {name:'YouTube',icon:'youtube',url:''},
  {name:'Twitch',icon:'twitch',url:'https://www.twitch.tv/auracelestaevt'},
- {name:'TikTok',icon:'tiktok',url:'https://www.tiktok.com/@auracelestae'},
+ {name:'TikTok',icon:'tiktok',url:'https://www.tiktok.com/@auracelestae',soon:true},
  {name:'Ko-fi',icon:'cup',url:'https://ko-fi.com/auracelestae/commissions'}];
 // img: file name of the game icon, empty to show the name instead
 const games=[
@@ -157,7 +157,7 @@ cup:'<path d="M3 6h14v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#fff"/><path d="M1
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`,$=i=>document.getElementById(i);
 const star='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2q3 15 18 18q-15 3-18 18q-3-15-18-18q15-3 18-18z" fill="#fff"/></svg>';
 $('icons').innerHTML=socials.map(s=>s.url?`<a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}">${svg(s.icon)}</a>`:`<span title="${s.name}">${svg(s.icon)}</span>`).join('');
-$('soc').innerHTML=socials.map(s=>s.url?`<a class="row" href="${s.url}" target="_blank" rel="noopener"><i>${svg(s.icon)}</i>${s.name}</a>`:`<div class="row"><i>${svg(s.icon)}</i>${s.name}<span class="note">Link soon</span></div>`).join('');
+$('soc').innerHTML=socials.map(s=>s.url?`<a class="row" href="${s.url}" target="_blank" rel="noopener"><i>${svg(s.icon)}</i>${s.name}${s.soon?'<span class="note">Soon</span>':''}</a>`:`<div class="row"><i>${svg(s.icon)}</i>${s.name}<span class="note">Soon</span></div>`).join('');
 // Carousel markup: a native horizontal scroller with arrows and dots
 const arrow=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const gallery=s=>`<div class="gal" role="group" aria-label="${s.name} gallery"><div class="pic"><div class="track" tabindex="0">${s.gallery.map(g=>`<img src="${g[0]}" alt="${g[1]}">`).join('')}</div></div><div class="ctl"><button data-go="-1" aria-label="Previous image">${arrow('M15 5l-7 7 7 7')}</button><span class="dots">${s.gallery.map(()=>'<i></i>').join('')}</span><button data-go="1" aria-label="Next image">${arrow('M9 5l7 7-7 7')}</button></div></div>`;
